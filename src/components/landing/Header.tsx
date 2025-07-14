@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -12,8 +11,29 @@ const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#gallery", label: "Gallery" },
   { href: "#testimonials", label: "Testimonials" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ]
+
+function Logo(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+      <path d="m7 7 4.5 2.5L16 7" />
+      <path d="M7 17l4.5-2.5L16 17" />
+      <path d="M14.5 9.5 12 12l2.5 2.5" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = React.useState(false)
@@ -37,7 +57,7 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
-          <Image src="/images/snap-logo.png" alt="Snap Perfect Logo" width={40} height={40} className="h-10 w-auto" />
+          <Logo className="h-10 w-auto text-primary-foreground" />
           <span className="text-2xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
@@ -69,7 +89,7 @@ export default function Header() {
             <div className="grid gap-6 p-6">
               <div className="flex justify-between items-center">
                 <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
-                  <Image src="/images/snap-logo.png" alt="Snap Perfect Logo" width={32} height={32} className="h-8 w-auto" />
+                  <Logo className="h-8 w-auto text-primary-foreground" />
                   <span className="text-xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
                 </Link>
                 <ThemeToggle />

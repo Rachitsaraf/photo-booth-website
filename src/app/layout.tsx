@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from "@/components/theme-provider"
+import FloatingWhatsAppButton from '@/components/FloatingWhatsAppButton';
 
 export const metadata: Metadata = {
   title: 'Snap Perfect - Photo Booth Experiences',
@@ -29,6 +30,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <FloatingWhatsAppButton />
           <Toaster />
         </ThemeProvider>
       </body>

@@ -5,7 +5,8 @@ import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { format } from "date-fns"
-import { Calendar as CalendarIcon, Mail, Phone, MapPin } from "lucide-react"
+import { Calendar as CalendarIcon, Mail, Phone, MapPin, Instagram } from "lucide-react"
+import Link from "next/link"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -34,6 +35,25 @@ const contactFormSchema = z.object({
   eventDate: z.date({ required_error: "Please select an event date." }),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 })
+
+function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...props}
+        >
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+    )
+}
 
 export default function Contact() {
   const { toast } = useToast()
@@ -96,11 +116,23 @@ export default function Contact() {
                 <div className="space-y-4">
                     <div className="flex items-center gap-4">
                         <Mail className="h-6 w-6 text-primary-foreground" />
-                        <a href="mailto:hello@kapturely.com" className="hover:underline">hello@kapturely.com</a>
+                        <a href="mailto:Snap.perfect.weddings@gmail.com" className="hover:underline">Snap.perfect.weddings@gmail.com</a>
                     </div>
                     <div className="flex items-center gap-4">
                         <Phone className="h-6 w-6 text-primary-foreground" />
-                        <a href="tel:+1234567890" className="hover:underline">+1 (234) 567-890</a>
+                        <a href="tel:9669960904" className="hover:underline">9669960904</a>
+                    </div>
+                     <div className="flex items-center gap-4">
+                       <WhatsAppIcon className="h-6 w-6 text-primary-foreground" />
+                        <Link href="https://wa.me/919669960904" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            Chat on WhatsApp
+                        </Link>
+                    </div>
+                     <div className="flex items-center gap-4">
+                        <Instagram className="h-6 w-6 text-primary-foreground" />
+                        <Link href="https://www.instagram.com/snap_perfect_weddings?igsh=NDdkYnV5dWM5bHNw" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            Follow us on Instagram
+                        </Link>
                     </div>
                     <div className="flex items-center gap-4">
                         <MapPin className="h-6 w-6 text-primary-foreground" />

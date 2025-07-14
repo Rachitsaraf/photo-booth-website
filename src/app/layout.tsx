@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata: Metadata = {
-  title: 'Kapturely - Photo Booth Experiences',
+  title: 'Snap Perfect - Photo Booth Experiences',
   description: 'Premium photo booth experiences for any event.',
 };
 

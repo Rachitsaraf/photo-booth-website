@@ -37,7 +37,7 @@ export default function Header() {
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
           <Camera className="h-8 w-8 text-primary-foreground" />
-          <span className="text-2xl font-bold font-headline text-primary-foreground">Kapturely</span>
+          <span className="text-2xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
@@ -69,7 +69,7 @@ export default function Header() {
               <div className="flex justify-between items-center">
                 <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
                   <Camera className="h-6 w-6 text-primary-foreground" />
-                  <span className="text-xl font-bold font-headline text-primary-foreground">Kapturely</span>
+                  <span className="text-xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
                 </Link>
                 <ThemeToggle />
               </div>

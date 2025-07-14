@@ -19,7 +19,7 @@ const testimonials = [
     avatar: "ST",
     image: "https://placehold.co/100x100.png",
     hint: "happy couple",
-    quote: "Kapturely was the highlight of our wedding! Our guests couldn't get enough of the 360 booth. The team was professional and so much fun. Highly recommended!",
+    quote: "Snap Perfect was the highlight of our wedding! Our guests couldn't get enough of the 360 booth. The team was professional and so much fun. Highly recommended!",
   },
   {
     name: "David Lee",
@@ -27,7 +27,7 @@ const testimonials = [
     avatar: "DL",
     image: "https://placehold.co/100x100.png",
     hint: "corporate professional",
-    quote: "We hired Kapturely for our annual company party, and it was a huge hit. The quality of the photos was amazing, and it was a great team-building activity.",
+    quote: "We hired Snap Perfect for our annual company party, and it was a huge hit. The quality of the photos was amazing, and it was a great team-building activity.",
   },
   {
     name: "Maria Garcia",

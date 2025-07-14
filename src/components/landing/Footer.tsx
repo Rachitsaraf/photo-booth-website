@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Facebook, Instagram, Twitter, Camera } from "lucide-react"
+import { Instagram, Camera } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function Footer() {
@@ -11,24 +11,14 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <Link href="#" className="flex items-center gap-2" prefetch={false}>
                 <Camera className="h-7 w-7 text-primary" />
-                <span className="text-xl font-bold font-headline text-primary">Kapturely</span>
+                <span className="text-xl font-bold font-headline text-primary">Snap Perfect</span>
             </Link>
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} Kapturely. All rights reserved.
+            &copy; {currentYear} Snap Perfect. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>
-              <Link href="#" aria-label="Twitter">
-                <Twitter className="h-5 w-5" />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="#" aria-label="Facebook">
-                <Facebook className="h-5 w-5" />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="#" aria-label="Instagram">
+              <Link href="https://www.instagram.com/snap_perfect_weddings?igsh=NDdkYnV5dWM5bHNw" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <Instagram className="h-5 w-5" />
               </Link>
             </Button>

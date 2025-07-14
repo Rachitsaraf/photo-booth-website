@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Camera, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -35,25 +36,23 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
-          <Camera className="h-8 w-8 text-primary" />
-          <span className="text-2xl font-bold font-headline text-primary">Kapturely</span>
+          <Camera className="h-8 w-8 text-primary-foreground" />
+          <span className="text-2xl font-bold font-headline text-primary-foreground">Kapturely</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="text-sm font-medium transition-colors hover:text-primary-foreground"
               prefetch={false}
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-4 md:flex">
-          <Button asChild variant="outline">
-            <Link href="tel:+1234567890">Call Us</Link>
-          </Button>
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
             <Link href="#contact">Book Now</Link>
           </Button>
@@ -67,16 +66,19 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="right">
             <div className="grid gap-6 p-6">
-              <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
-                <Camera className="h-6 w-6 text-primary" />
-                <span className="text-xl font-bold font-headline text-primary">Kapturely</span>
-              </Link>
+              <div className="flex justify-between items-center">
+                <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
+                  <Camera className="h-6 w-6 text-primary-foreground" />
+                  <span className="text-xl font-bold font-headline text-primary-foreground">Kapturely</span>
+                </Link>
+                <ThemeToggle />
+              </div>
               <nav className="grid gap-4">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-lg font-medium transition-colors hover:text-primary"
+                    className="text-lg font-medium transition-colors hover:text-primary-foreground"
                     onClick={closeMobileMenu}
                     prefetch={false}
                   >
@@ -85,9 +87,6 @@ export default function Header() {
                 ))}
               </nav>
               <div className="mt-4 flex flex-col gap-4">
-                <Button asChild variant="outline" onClick={closeMobileMenu}>
-                    <Link href="tel:+1234567890">Call Us</Link>
-                </Button>
                 <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={closeMobileMenu}>
                   <Link href="#contact">Book Now</Link>
                 </Button>

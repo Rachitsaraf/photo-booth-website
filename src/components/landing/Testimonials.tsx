@@ -41,7 +41,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="w-full py-20 md:py-28 bg-white">
+    <section id="testimonials" className="w-full py-20 md:py-28 bg-card">
       <div className="container mx-auto max-w-7xl px-4">
         <div className="flex flex-col items-center space-y-6 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl font-headline">
@@ -59,7 +59,7 @@ export default function Testimonials() {
             {testimonials.map((testimonial, index) => (
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
                 <div className="p-4">
-                  <Card className="h-full">
+                  <Card className="h-full bg-background">
                     <CardContent className="flex flex-col h-full items-center justify-center p-6 text-center">
                       <div className="flex mb-2">
                         {[...Array(5)].map((_, i) => (

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full py-20 md:py-32 lg:py-40 bg-white">
+    <section id="home" className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
       <div className="container mx-auto max-w-7xl px-4">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div className="flex flex-col items-start space-y-6">
@@ -32,7 +32,7 @@ export default function Hero() {
               className="rounded-xl shadow-2xl"
               data-ai-hint="photo booth event"
             />
-             <div className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-xl bg-primary/10"></div>
+             <div className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-xl bg-primary/10 dark:bg-primary"></div>
           </div>
         </div>
       </div>

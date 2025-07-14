@@ -77,7 +77,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="w-full py-20 md:py-28 bg-white">
+    <section id="contact" className="w-full py-20 md:py-28 bg-card">
       <div className="container mx-auto max-w-7xl px-4">
         <div className="flex flex-col items-center space-y-6 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl font-headline">
@@ -95,15 +95,15 @@ export default function Contact() {
                 </p>
                 <div className="space-y-4">
                     <div className="flex items-center gap-4">
-                        <Mail className="h-6 w-6 text-primary" />
+                        <Mail className="h-6 w-6 text-primary-foreground" />
                         <a href="mailto:hello@kapturely.com" className="hover:underline">hello@kapturely.com</a>
                     </div>
                     <div className="flex items-center gap-4">
-                        <Phone className="h-6 w-6 text-primary" />
+                        <Phone className="h-6 w-6 text-primary-foreground" />
                         <a href="tel:+1234567890" className="hover:underline">+1 (234) 567-890</a>
                     </div>
                     <div className="flex items-center gap-4">
-                        <MapPin className="h-6 w-6 text-primary" />
+                        <MapPin className="h-6 w-6 text-primary-foreground" />
                         <span>Servicing the greater metropolitan area</span>
                     </div>
                 </div>

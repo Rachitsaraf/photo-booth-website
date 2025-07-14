@@ -68,9 +68,11 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
     }
   } catch (error) {
     console.error("Failed to send email:", error)
+    // Providing a more specific error message for debugging
+    const errorMessage = error instanceof Error ? error.message : "An unknown error occurred"
     return {
       success: false,
-      message: "Something went wrong on our end. Please try again later.",
+      message: `Something went wrong on our end. Please try again later. (Error: ${errorMessage})`,
     }
   }
 }

@@ -1,0 +1,204 @@
+"use client"
+
+import * as React from "react"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { format } from "date-fns"
+import { Calendar as CalendarIcon, Mail, Phone, MapPin } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { useToast } from "@/hooks/use-toast"
+import { submitContactForm } from "@/app/actions"
+
+const contactFormSchema = z.object({
+  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
+  email: z.string().email({ message: "Please enter a valid email." }),
+  eventDate: z.date({ required_error: "Please select an event date." }),
+  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
+})
+
+export default function Contact() {
+  const { toast } = useToast()
+  const [isSubmitting, setIsSubmitting] = React.useState(false)
+
+  const form = useForm<z.infer<typeof contactFormSchema>>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  })
+
+  async function onSubmit(values: z.infer<typeof contactFormSchema>) {
+    setIsSubmitting(true)
+    try {
+      const result = await submitContactForm(values)
+      if (result.success) {
+        toast({
+          title: "Success!",
+          description: result.message,
+        })
+        form.reset()
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: result.message,
+        })
+      }
+    } catch (error) {
+       toast({
+          variant: "destructive",
+          title: "Error",
+          description: "An unexpected error occurred. Please try again.",
+        })
+    } finally {
+        setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <section id="contact" className="w-full py-20 md:py-28 bg-white">
+      <div className="container mx-auto max-w-7xl px-4">
+        <div className="flex flex-col items-center space-y-6 text-center">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl font-headline">
+            Book Your Event
+          </h2>
+          <p className="max-w-2xl text-lg text-muted-foreground md:text-xl">
+            Ready to make your event unforgettable? Fill out the form below to get in touch.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
+            <div className="space-y-6">
+                <h3 className="text-2xl font-bold font-headline">Contact Information</h3>
+                <p className="text-muted-foreground">
+                    Have questions? Feel free to reach out to us directly. We're here to help you plan the perfect photo booth experience.
+                </p>
+                <div className="space-y-4">
+                    <div className="flex items-center gap-4">
+                        <Mail className="h-6 w-6 text-primary" />
+                        <a href="mailto:hello@kapturely.com" className="hover:underline">hello@kapturely.com</a>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <Phone className="h-6 w-6 text-primary" />
+                        <a href="tel:+1234567890" className="hover:underline">+1 (234) 567-890</a>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <MapPin className="h-6 w-6 text-primary" />
+                        <span>Servicing the greater metropolitan area</span>
+                    </div>
+                </div>
+            </div>
+            <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Full Name</FormLabel>
+                        <FormControl>
+                            <Input placeholder="John Doe" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Email Address</FormLabel>
+                        <FormControl>
+                            <Input type="email" placeholder="you@example.com" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <FormField
+                    control={form.control}
+                    name="eventDate"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-col">
+                        <FormLabel>Event Date</FormLabel>
+                        <Popover>
+                            <PopoverTrigger asChild>
+                            <FormControl>
+                                <Button
+                                variant={"outline"}
+                                className={cn(
+                                    "w-full pl-3 text-left font-normal",
+                                    !field.value && "text-muted-foreground"
+                                )}
+                                >
+                                {field.value ? (
+                                    format(field.value, "PPP")
+                                ) : (
+                                    <span>Pick a date</span>
+                                )}
+                                <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                            </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                                mode="single"
+                                selected={field.value}
+                                onSelect={field.onChange}
+                                disabled={(date) => date < new Date() || date < new Date("1900-01-01")}
+                                initialFocus
+                            />
+                            </PopoverContent>
+                        </Popover>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Message</FormLabel>
+                        <FormControl>
+                            <Textarea
+                            placeholder="Tell us a bit about your event, what you're looking for, and any questions you have."
+                            className="min-h-[120px]"
+                            {...field}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                    <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isSubmitting}>
+                        {isSubmitting ? "Sending..." : "Send Message"}
+                    </Button>
+                </form>
+            </Form>
+        </div>
+      </div>
+    </section>
+  )
+}

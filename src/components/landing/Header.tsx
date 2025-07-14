@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
@@ -14,6 +13,60 @@ const navLinks = [
   { href: "#testimonials", label: "Testimonials" },
   { href: "#contact", label: "Contact" },
 ]
+
+function LogoIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+            />
+            <path
+                d="M21.1711 7.42847L16.5711 7.42847"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M2.82886 16.5714L7.42886 16.5714"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M7.42871 2.82861L7.42871 7.42861"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M16.5713 16.5714L16.5713 21.1714"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = React.useState(false)
@@ -37,7 +90,7 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
         <Link href="#" className="flex items-center gap-2" prefetch={false}>
-          <Image src="https://placehold.co/40x40.png" alt="Snap Perfect Logo" width={40} height={40} className="h-10 w-auto" data-ai-hint="logo" />
+          <LogoIcon className="h-10 w-auto text-primary-foreground" />
           <span className="text-2xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
@@ -69,7 +122,7 @@ export default function Header() {
             <div className="grid gap-6 p-6">
               <div className="flex justify-between items-center">
                 <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
-                  <Image src="https://placehold.co/40x40.png" alt="Snap Perfect Logo" width={32} height={32} className="h-8 w-auto" data-ai-hint="logo" />
+                  <LogoIcon className="h-8 w-auto text-primary-foreground" />
                   <span className="text-xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
                 </Link>
                 <ThemeToggle />

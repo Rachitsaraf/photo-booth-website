@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { Instagram, Camera } from "lucide-react"
+import Image from "next/image"
+import { Instagram } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function Footer() {
@@ -10,8 +11,8 @@ export default function Footer() {
       <div className="container mx-auto max-w-7xl px-4 py-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <Link href="#" className="flex items-center gap-2" prefetch={false}>
-                <Camera className="h-7 w-7 text-primary" />
-                <span className="text-xl font-bold font-headline text-primary">Snap Perfect</span>
+                <Image src="/snap-logo.png" alt="Snap Perfect Logo" width={28} height={28} className="h-7 w-auto" />
+                <span className="text-xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
             </Link>
           <p className="text-sm text-muted-foreground">
             &copy; {currentYear} Snap Perfect. All rights reserved.

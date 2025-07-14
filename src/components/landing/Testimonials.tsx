@@ -45,6 +45,54 @@ const testimonials = [
     hint: "man smiling",
     quote: "Absolutely fantastic service! The DSLR booth photos were stunning, and the team made everyone feel comfortable. It added so much joy to our sangeet ceremony.",
   },
+  {
+    name: "Sunita Reddy",
+    event: "Family Reunion",
+    avatar: "SR",
+    image: "https://placehold.co/100x100.png",
+    hint: "smiling woman",
+    quote: "The photo booth was a wonderful addition to our family reunion. It brought all generations together for some memorable shots. The team was incredibly patient and helpful.",
+  },
+  {
+    name: "Vikram Chatterjee",
+    event: "College Fest",
+    avatar: "VC",
+    image: "https://placehold.co/100x100.png",
+    hint: "young man",
+    quote: "Snap Perfect's selfie booth was the star of our college festival. The instant social media sharing feature was a huge plus for all the students!",
+  },
+  {
+    name: "Deepika & Sameer Kumar",
+    event: "Anniversary Party",
+    avatar: "DS",
+    image: "https://placehold.co/100x100.png",
+    hint: "elegant couple",
+    quote: "The 360 booth made our anniversary celebration unforgettable. The videos are spectacular! A very professional and friendly team.",
+  },
+  {
+    name: "Karan Malhotra",
+    event: "Product Launch",
+    avatar: "KM",
+    image: "https://placehold.co/100x100.png",
+    hint: "businessman smiling",
+    quote: "Excellent service for our corporate product launch. The branded photos from the DSLR booth were a great marketing tool. Highly professional.",
+  },
+  {
+    name: "Ananya Gupta",
+    event: "Engagement Party",
+    avatar: "AG",
+    image: "https://placehold.co/100x100.png",
+    hint: "woman traditional",
+    quote: "We are so glad we chose Snap Perfect for our engagement party. The custom backdrops matched our theme perfectly and the photos are beautiful.",
+  },
+  {
+    name: "Ravi Patel",
+    event: "Music Festival",
+    avatar: "RP",
+    image: "https://placehold.co/100x100.png",
+    hint: "man outdoors",
+    quote: "The selfie booth was a massive draw at our music festival. It was durable, easy for everyone to use, and the props were a lot of fun.",
+  },
 ]
 
 export default function Testimonials() {
@@ -61,11 +109,11 @@ export default function Testimonials() {
         </div>
         <Carousel
           opts={{ align: "start", loop: true }}
-          className="mt-12 w-full max-w-4xl mx-auto"
+          className="mt-12 w-full max-w-6xl mx-auto"
         >
           <CarouselContent>
             {testimonials.map((testimonial, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-4">
                   <Card className="h-full bg-background">
                     <CardContent className="flex flex-col h-full items-center justify-center p-6 text-center">
@@ -74,7 +122,7 @@ export default function Testimonials() {
                           <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
-                      <p className="text-muted-foreground italic mb-4">"{testimonial.quote}"</p>
+                      <p className="text-muted-foreground italic mb-4 min-h-[100px]">"{testimonial.quote}"</p>
                       <div className="flex items-center gap-4">
                         <Avatar>
                           <AvatarImage src={testimonial.image} alt={testimonial.name} data-ai-hint={testimonial.hint} />

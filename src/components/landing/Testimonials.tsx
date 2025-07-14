@@ -14,28 +14,36 @@ import { Star } from "lucide-react"
 
 const testimonials = [
   {
-    name: "Sarah & Tom",
+    name: "Priya & Rohan Sharma",
     event: "Wedding",
-    avatar: "ST",
+    avatar: "PS",
     image: "https://placehold.co/100x100.png",
     hint: "happy couple",
     quote: "Snap Perfect was the highlight of our wedding! Our guests couldn't get enough of the 360 booth. The team was professional and so much fun. Highly recommended!",
   },
   {
-    name: "David Lee",
+    name: "Arjun Singh",
     event: "Corporate Event",
-    avatar: "DL",
+    avatar: "AS",
     image: "https://placehold.co/100x100.png",
     hint: "corporate professional",
     quote: "We hired Snap Perfect for our annual company party, and it was a huge hit. The quality of the photos was amazing, and it was a great team-building activity.",
   },
   {
-    name: "Maria Garcia",
+    name: "Meera Iyer",
     event: "Birthday Party",
-    avatar: "MG",
+    avatar: "MI",
     image: "https://placehold.co/100x100.png",
     hint: "smiling woman",
     quote: "The selfie booth was perfect for my 30th birthday. It was so easy to use, and everyone loved the instant digital shares. The custom props were a fantastic touch!",
+  },
+  {
+    name: "Aman Joshi",
+    event: "Sangeet Ceremony",
+    avatar: "AJ",
+    image: "https://placehold.co/100x100.png",
+    hint: "man smiling",
+    quote: "Absolutely fantastic service! The DSLR booth photos were stunning, and the team made everyone feel comfortable. It added so much joy to our sangeet ceremony.",
   },
 ]
 

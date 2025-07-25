@@ -8,11 +8,11 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/services", label: "Services" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#testimonials", label: "Testimonials" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ]
 
 function Logo(props: React.SVGProps<SVGSVGElement>) {
@@ -56,7 +56,7 @@ export default function Header() {
       }`}
     >
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4">
-        <Link href="#" className="flex items-center gap-2" prefetch={false}>
+        <Link href="/" className="flex items-center gap-2" prefetch={false}>
           <Logo className="h-10 w-auto text-primary-foreground" />
           <span className="text-2xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
         </Link>
@@ -66,7 +66,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className="text-sm font-medium transition-colors hover:text-primary-foreground"
-              prefetch={false}
+              prefetch={link.href.startsWith('/') ? true : false}
             >
               {link.label}
             </Link>
@@ -75,7 +75,7 @@ export default function Header() {
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="#contact">Book Now</Link>
+            <Link href="/#contact">Book Now</Link>
           </Button>
         </div>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -88,7 +88,7 @@ export default function Header() {
           <SheetContent side="right">
             <div className="grid gap-6 p-6">
               <div className="flex justify-between items-center">
-                <Link href="#" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
+                <Link href="/" className="flex items-center gap-2" prefetch={false} onClick={closeMobileMenu}>
                   <Logo className="h-8 w-auto text-primary-foreground" />
                   <span className="text-xl font-bold font-headline text-primary-foreground">Snap Perfect</span>
                 </Link>
@@ -101,7 +101,7 @@ export default function Header() {
                     href={link.href}
                     className="text-lg font-medium transition-colors hover:text-primary-foreground"
                     onClick={closeMobileMenu}
-                    prefetch={false}
+                    prefetch={link.href.startsWith('/') ? true : false}
                   >
                     {link.label}
                   </Link>
@@ -109,7 +109,7 @@ export default function Header() {
               </nav>
               <div className="mt-4 flex flex-col gap-4">
                 <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={closeMobileMenu}>
-                  <Link href="#contact">Book Now</Link>
+                  <Link href="/#contact">Book Now</Link>
                 </Button>
               </div>
             </div>

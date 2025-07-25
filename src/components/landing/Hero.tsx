@@ -16,10 +16,10 @@ export default function Hero() {
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                <Link href="#contact">Book Now</Link>
+                <Link href="/#contact">Book Now</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="#services">Our Services</Link>
+                <Link href="/services">Our Services</Link>
               </Button>
             </div>
           </div>

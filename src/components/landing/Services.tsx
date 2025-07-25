@@ -1,45 +1,46 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
+import { CheckCircle } from "lucide-react"
 
-const services = [
+const photoBoothServices = [
   {
     title: "Selfie Booth",
-    description: "Our Selfie Booth offers a sleek, modern, and user-friendly experience. Guests can easily capture high-quality photos, apply fun digital filters, and instantly share their creations via email or social media. It's the perfect solution for any event wanting a simple yet engaging photo attraction.",
+    description: "Modern, user-friendly, and perfect for capturing high-quality photos with digital filters and instant sharing.",
   },
   {
     title: "Strip Booth",
-    description: "Bring back the classic photo booth feel with our Strip Booth. This service delivers nostalgic, high-quality photo strips that guests can take home as a physical keepsake. Each strip can be customized with your event's branding, making it a timeless memento of your special day.",
+    description: "Get that classic, nostalgic photo booth feel with customized, take-home photo strips.",
   },
   {
     title: "Magazine Booth",
-    description: "Let your guests feel like cover stars with our Magazine Booth. We create a custom-designed magazine cover template themed around your event. Guests pose, and we place their photo onto the cover, creating a unique and glamorous souvenir that’s perfect for sharing online.",
+    description: "Let guests feel like cover stars with a custom-designed magazine cover template.",
   },
   {
     title: "Caricature Booth",
-    description: "Combine art and technology with our Caricature Booth. Guests have their photos instantly transformed into fun and exaggerated digital caricatures. It's a unique and entertaining experience that provides a one-of-a-kind, personalized party favor for everyone to enjoy.",
+    description: "Photos are instantly transformed into fun and exaggerated digital caricatures.",
   },
   {
     title: "DSLR Booth",
-    description: "For those who demand superior image quality, our DSLR Booth is the ultimate choice. Using professional-grade DSLR cameras and studio lighting, we capture stunning, high-resolution photos. This premium option ensures every shot is picture-perfect and ready for printing.",
+    description: "Superior image quality with professional-grade DSLR cameras and studio lighting.",
   },
   {
     title: "Word Cloud Photo Booth",
-    description: "Engage your guests with our interactive Word Cloud Photo Booth. Attendees can submit words or phrases related to your event, which then form a dynamic, artistic word cloud. This image can be used as a unique backdrop or overlay for their photos, creating a truly collaborative keepsake.",
+    description: "Guests submit words to form a dynamic word cloud, used as a unique photo backdrop.",
   },
   {
     title: "Flipbook Photo Booth",
-    description: "Create a moving memory with our Flipbook Photo Booth. We record a short video clip of your guests in action and then print the frames into a small book. When flipped, the book creates a charming animation, offering a fun, interactive memento that guests will love.",
+    description: "We record a short video and print the frames into a charming animated flipbook.",
   },
   {
     title: "AI PhotoBooth",
-    description: "Step into the future with our AI PhotoBooth. Using advanced artificial intelligence, this booth can transform guest photos into different artistic styles, place them in fantastical scenes, or even swap backgrounds in real-time. It's an innovative experience that will leave everyone amazed.",
+    description: "Transform guest photos into different artistic styles or place them in fantastical scenes.",
   },
   {
     title: "Sketch Photo Booth",
-    description: "Turn your guests' photos into beautiful, hand-drawn-style sketches with our Sketch Photo Booth. This unique service uses digital filters to create an elegant and artistic effect, offering a sophisticated alternative to traditional photos. The results are timeless and perfect for any event.",
+    description: "Turn photos into beautiful, hand-drawn-style sketches for an elegant, artistic effect.",
   },
   {
     title: "GIF / Boomerang Booth",
-    description: "Capture the energy of your event with our GIF and Boomerang Booth. Guests can record short, looping videos that are perfect for sharing on social media. With fun props and dynamic action, this booth creates lively, shareable content that keeps the fun going long after the event ends.",
+    description: "Record short, looping videos that are perfect for capturing the event's energy and sharing online.",
   },
 ]
 
@@ -55,17 +56,53 @@ export default function Services() {
             We offer a range of modern and classic photo booth experiences to make your event unforgettable.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Card key={index} className="flex flex-col text-left overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-2 bg-background p-4">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-5">
+            {/* Main Service Card for Photo Booths */}
+            <Card className="flex flex-col text-left overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-2 bg-background p-4 lg:col-span-3">
               <CardHeader>
-                <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                <CardTitle className="font-headline text-2xl">Photo Booth Services</CardTitle>
+                <CardDescription>
+                    Explore our wide variety of interactive and high-quality photo booths, each offering a unique experience for your guests.
+                </CardDescription>
               </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">{service.description}</CardDescription>
+              <CardContent className="flex-grow">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                    {photoBoothServices.map((service, index) => (
+                        <div key={index} className="flex items-start gap-3">
+                            <CheckCircle className="h-5 w-5 mt-1 text-primary flex-shrink-0" />
+                            <div>
+                                <h3 className="font-semibold">{service.title}</h3>
+                                <p className="text-sm text-muted-foreground">{service.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
               </CardContent>
             </Card>
-          ))}
+
+            {/* Side Cards for Other Services */}
+            <div className="lg:col-span-2 flex flex-col gap-8">
+                <Card className="flex flex-col text-left overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-2 bg-background p-4 flex-grow">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">Video Guestbook</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <CardDescription className="text-base">
+                            Capture heartfelt and hilarious messages from your guests. Our Video Guestbook allows friends and family to record personal video messages, creating a dynamic and emotional collection of memories you can cherish forever.
+                        </CardDescription>
+                    </CardContent>
+                </Card>
+                <Card className="flex flex-col text-left overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-2 bg-background p-4 flex-grow">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">Event Add-ons</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <CardDescription className="text-base">
+                            Elevate your event with our premium add-ons. We offer custom backdrops, themed prop collections, guest books, and instant social media sharing stations to perfectly match your event's style and create a truly personalized experience.
+                        </CardDescription>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
       </div>
     </section>

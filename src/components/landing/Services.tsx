@@ -1,12 +1,14 @@
+"use client"
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowRight, Video, Aperture, Gift } from "lucide-react"
+import { ArrowRight, Video, Aperture, Radio, Nfc } from "lucide-react"
 
 const servicesOverview = [
   {
     icon: Aperture,
-    title: "Photo Booths",
+    title: "Photo Booth",
     description: "From classic selfies to AI-powered transformations, we offer a wide range of interactive photo booths to entertain your guests."
   },
   {
@@ -15,10 +17,15 @@ const servicesOverview = [
     description: "Capture heartfelt and hilarious video messages from your guests, creating a dynamic and emotional collection of memories."
   },
   {
-    icon: Gift,
-    title: "Event Add-ons",
-    description: "Elevate your experience with custom backdrops, themed props, guest books, and instant social media sharing stations."
-  }
+    icon: Radio,
+    title: "360 Video Booth",
+    description: "Create immersive, slow-motion videos that capture every angle of the action, perfect for sharing on social media."
+  },
+  {
+    icon: Nfc,
+    title: "Xylo Wristband",
+    description: "Elevate your event with interactive LED wristbands that sync with music and create an unforgettable, immersive light show."
+  },
 ]
 
 export default function Services() {
@@ -33,7 +40,7 @@ export default function Services() {
             We offer a range of modern and classic photo booth experiences to make your event unforgettable.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {servicesOverview.map((service, index) => (
             <Card key={index} className="flex flex-col text-center items-center overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-2 bg-card p-6">
               <CardHeader className="p-0">

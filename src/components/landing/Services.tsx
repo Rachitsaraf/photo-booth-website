@@ -1,9 +1,8 @@
 "use client"
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ArrowRight, Video, Aperture, Radio, Nfc } from "lucide-react"
+import { Video, Aperture, Radio, Nfc } from "lucide-react"
 
 const servicesOverview = [
   {
@@ -60,20 +59,13 @@ export default function Services() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {servicesOverview.map((service, index) =>
             service.href ? (
-              <Link key={index} href={service.href}>
+              <Link key={index} href={service.href} className="flex">
                 <ServiceCardContent service={service} />
               </Link>
             ) : (
               <ServiceCardContent key={index} service={service} />
             )
           )}
-        </div>
-        <div className="mt-12 text-center">
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="/services">
-              Explore All Services <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
         </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ import { submitContactForm } from "@/app/actions"
 const contactFormSchema = z.object({
     name: z.string().min(2, { message: "Name must be at least 2 characters." }),
     email: z.string().email({ message: "Please enter a valid email address." }),
-    phone: z.string().min(10, { message: "Please enter a valid 10-digit phone number." }),
+    phone: z.string().min(10, { message: "Please enter a valid phone number." }),
     eventType: z.string({ required_error: "Please select an event type." }),
     eventDate: z.date({ required_error: "Please select an event date." }),
     location: z.string().min(3, { message: "Please enter the event location."}),

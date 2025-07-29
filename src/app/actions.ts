@@ -14,7 +14,8 @@ const contactFormSchema = z.object({
     .string()
     .min(10, { message: "Message must be at least 10 characters." })
     .max(500, { message: "Message must be less than 500 characters." })
-    .optional(),
+    .optional()
+    .or(z.literal('')),
 })
 
 export async function submitContactForm(values: z.infer<typeof contactFormSchema>) {

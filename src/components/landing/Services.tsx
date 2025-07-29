@@ -10,7 +10,7 @@ const servicesOverview = [
     icon: Aperture,
     title: "Photo Booth",
     description: "From classic selfies to AI-powered transformations, we offer a wide range of interactive photo booths to entertain your guests.",
-    href: "/services",
+    href: "/photo-booth",
   },
   {
     icon: Video,

@@ -33,9 +33,9 @@ const servicesOverview = [
 ]
 
 const ServiceCardContent = ({ service }: { service: typeof servicesOverview[0] }) => (
-  <Card className="flex h-full flex-col items-center overflow-hidden bg-card p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
-    <CardHeader className="p-0">
-      <div className="mb-4 rounded-full bg-primary/10 p-4">
+  <Card className="flex h-full flex-col items-center justify-center overflow-hidden bg-card p-6 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
+    <CardHeader className="p-0 flex flex-col items-center">
+      <div className="mb-4 rounded-full bg-primary/10 p-4 transition-transform duration-300 group-hover:scale-110">
         <service.icon className="h-10 w-10 text-primary-foreground" />
       </div>
       <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
@@ -62,13 +62,9 @@ export default function Services() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {servicesOverview.map((service, index) =>
-            service.href ? (
-              <Link key={index} href={service.href} className="flex">
-                <ServiceCardContent service={service} />
-              </Link>
-            ) : (
-              <ServiceCardContent key={index} service={service} />
-            )
+            <Link key={index} href={service.href} className="flex group">
+              <ServiceCardContent service={service} />
+            </Link>
           )}
         </div>
       </div>

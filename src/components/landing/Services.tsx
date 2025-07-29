@@ -15,6 +15,7 @@ const servicesOverview = [
     icon: Video,
     title: "Video Guestbook",
     description: "Capture heartfelt and hilarious video messages from your guests, creating a dynamic and emotional collection of memories.",
+    href: "/video-guestbook",
   },
   {
     icon: Radio,

@@ -22,6 +22,7 @@ const servicesOverview = [
     icon: Radio,
     title: "360 Video Booth",
     description: "Create immersive, slow-motion videos that capture every angle of the action, perfect for sharing on social media.",
+    href: "/360-video-booth",
   },
   {
     icon: Nfc,

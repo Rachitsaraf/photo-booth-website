@@ -17,16 +17,16 @@ const photoBoothServices = [
     hint: "photo strips"
   },
   {
-    title: "Magazine Booth",
-    description: "Let guests feel like cover stars with a custom-designed magazine cover template. This unique experience places your guests on the front page, creating a memorable and shareable keepsake.",
-    image: "/images/magazine-booth.png",
-    hint: "magazine cover"
-  },
-  {
     title: "Caricature Booth",
     description: "Photos are instantly transformed into fun and exaggerated digital caricatures. It's a hilarious and artistic twist that provides guests with a one-of-a-kind digital souvenir from your event.",
     image: "/images/caricature-booth.png",
     hint: "digital caricature"
+  },
+  {
+    title: "Magazine Booth",
+    description: "Let guests feel like cover stars with a custom-designed magazine cover template. This unique experience places your guests on the front page, creating a memorable and shareable keepsake.",
+    image: "/images/magazine-booth.png",
+    hint: "magazine cover"
   },
   {
     title: "DSLR Booth",

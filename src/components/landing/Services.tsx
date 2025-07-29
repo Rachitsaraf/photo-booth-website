@@ -3,7 +3,7 @@
 
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import Link from "next/link"
-import { Video, Aperture, Radio, Nfc } from "lucide-react"
+import { Video, Aperture, Film, Nfc } from "lucide-react"
 
 const servicesOverview = [
   {
@@ -18,17 +18,17 @@ const servicesOverview = [
     description: "Capture heartfelt and hilarious video messages from your guests, creating a dynamic and emotional collection of memories.",
     href: "/video-guestbook",
   },
-   {
-    icon: Radio,
-    title: "360 Video Booth",
-    description: "Create immersive, slow-motion videos that capture every angle of the action, perfect for sharing on social media.",
-    href: "/360-video-booth",
-  },
   {
     icon: Nfc,
     title: "Xylo Wristband",
     description: "Elevate your event with interactive LED wristbands that sync with music and create an unforgettable, immersive light show.",
     href: "/xylo-wristband",
+  },
+   {
+    icon: Film,
+    title: "360 Video Booth",
+    description: "Create immersive, slow-motion videos that capture every angle of the action, perfect for sharing on social media.",
+    href: "/360-video-booth",
   },
 ]
 

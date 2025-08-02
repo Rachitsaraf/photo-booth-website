@@ -1,3 +1,4 @@
+"use client"
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,7 @@ import { ArrowLeft, Film, Star, PartyPopper, Briefcase, GraduationCap, Cake } fr
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Image from "next/image";
 
 export default function Video360Page() {
   const perfectForItems = [
@@ -41,12 +43,33 @@ export default function Video360Page() {
               </p>
             </div>
             
-            <p className="max-w-3xl text-center text-lg text-muted-foreground md:text-xl pt-4 animate-fade-in-up" style={{animationDelay: '0.2s'}}>
-                With the 360 Video Booth, your guests stand on a platform while a camera smoothly spins around them, recording an awesome slow-motion video from all angles. We add music, special effects, and instant sharing options to make it even more fun. Everyone loves watching and sharing their videos on social media right after they step off the booth!
+            <p
+              className="max-w-3xl text-center text-lg text-muted-foreground md:text-xl pt-4 animate-fade-in-up"
+              style={{ animationDelay: '0.2s' }}
+            >
+              With the 360 Video Booth, your guests stand on a platform while a camera smoothly spins around them, recording an awesome slow-motion video from all angles. We add music, special effects, and instant sharing options to make it even more fun. Everyone loves watching and sharing their videos on social media right after they step off the booth!
             </p>
 
+            {/* ==== Updated Image Section for Guest Book Preview ==== */}
+            <div className="w-full flex flex-col items-center space-y-8 pt-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <h2 className="text-2xl font-bold font-headline text-center">
+                Explore the Video Guest Book Preview
+              </h2>
+              <div className="w-full flex justify-center">
+                <Image
+                  src="/images/video-guestbook/guest-book-demo.png"
+                  alt="Video Guest Book Demo"
+                  width={600}
+                  height={400}
+                  className="rounded-xl shadow-lg object-contain"
+                  priority
+                />
+              </div>
+            </div>
+            {/* ==== End Updated Image Section ==== */}
+
             <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 pt-12">
-              <Card className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+              <Card className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl">This is perfect for:</CardTitle>
                 </CardHeader>
@@ -59,7 +82,7 @@ export default function Video360Page() {
                   ))}
                 </CardContent>
               </Card>
-              <Card className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+              <Card className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl">Why choose us?</CardTitle>
                 </CardHeader>
@@ -84,12 +107,19 @@ export default function Video360Page() {
               </Card>
             </div>
             
-            <p className="max-w-3xl text-center text-lg text-muted-foreground md:text-xl pt-8 animate-fade-in-up" style={{animationDelay: '0.8s'}}>
-                Whether you’re planning a big wedding or a small birthday party, our 360 Video Booth will be the highlight of your event. It’s not just a video—it’s an experience your guests will talk about long after the event is over!
+            <p
+              className="max-w-3xl text-center text-lg text-muted-foreground md:text-xl pt-8 animate-fade-in-up"
+              style={{ animationDelay: '1s' }}
+            >
+              Whether you’re planning a big wedding or a small birthday party, our 360 Video Booth will be the highlight of your event. It’s not just a video—it’s an experience your guests will talk about long after the event is over!
             </p>
 
             <Link href="/#contact" className="mt-8">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground animate-fade-in-up" style={{ animationDelay: '1s' }}>
+              <Button
+                size="lg"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground animate-fade-in-up"
+                style={{ animationDelay: '1.2s' }}
+              >
                 Book Your 360 Video Booth
               </Button>
             </Link>

@@ -25,14 +25,15 @@ export default function Hero() {
           </div>
           <div className="relative">
             <Image
-              src="https://placehold.co/800x600.png"
-              alt="Photo booth at an event"
+              src="/images/Gemini_Generated_Image_2trame2trame2tra.png"
+              alt="Event"
               width={800}
               height={600}
-              className="rounded-xl shadow-2xl"
-              data-ai-hint="photo booth event"
+              className="rounded-xl shadow-2xl object-cover"
+              style={{ maxWidth: "100%", height: "auto" }}
+              priority
             />
-             <div className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-xl bg-primary/10 dark:bg-primary"></div>
+            <div className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-xl bg-primary/10 dark:bg-primary"></div>
           </div>
         </div>
       </div>
